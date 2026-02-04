@@ -1,0 +1,98 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap');
+@font-face {
+  font-family: 'Linotype Didot Italic'; /* MUST match the name used in tailwind.config.js */
+  src: url('/fonts/Linotype Didot Italic.otf') format('opentype'); /* Path from PUBLIC folder */
+  /* Path from PUBLIC folder */
+  /* --- OR --- */
+  /* src: url('./assets/fonts/Linotype Didot Italic.otf') format('opentype'); */ /* Example path from SRC/ASSETS folder */
+  font-weight: normal; /* Or specify if it's bold/etc. */
+  font-style: italic; /* Specify that this is the italic style */
+}
+@font-face {
+  font-family: 'PGF Now Bold'; /* MUST match the name used in tailwind.config.js */
+  src: url('/fonts/pgf bold.otf') format('opentype');  /* Path from PUBLIC folder */
+  /* Path from PUBLIC folder */
+  /* --- OR --- */
+  /* src: url('./assets/fonts/Linotype Didot Italic.otf') format('opentype'); */ /* Example path from SRC/ASSETS folder */
+  font-weight: normal; /* Or specify if it's bold/etc. */
+  font-style: italic; /* Specify that this is the italic style */
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 22 3.1% 19%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 22 3.1% 19%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 22 3.1% 19%;
+
+    --primary: 22 3.1% 19%;
+    --primary-foreground: 355 0% 100%;
+
+    --secondary: 30 4.8% 96.1%;
+    --secondary-foreground: 22 3.1% 19%;
+
+    --muted: 20 5.9% 90%;
+    --muted-foreground: 22 3.1% 50%;
+
+    --accent: 6 5.9% 95%;
+    --accent-foreground: 22 3.1% 19%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 20 5.9% 90%;
+    --input: 20 5.9% 90%;
+    --ring: 22 3.1% 19%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-tulip-white text-tulip-charcoal font-raleway;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-tulip-charcoal text-tulip-white px-6 py-2 rounded-md hover:bg-opacity-90 transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-tulip-blush text-tulip-charcoal px-6 py-2 rounded-md hover:bg-opacity-90 transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-md hover:-translate-y-1;
+  }
+
+  .input-field {
+    @apply border border-tulip-blush rounded-md p-2 w-full focus:outline-none focus:ring-1 focus:ring-tulip-charcoal;
+  }
+}
